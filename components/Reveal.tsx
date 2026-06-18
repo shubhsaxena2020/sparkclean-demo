@@ -28,7 +28,7 @@ export function Reveal({
       className={className}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.6, ease: EASE, delay }}
     >
       {children}
@@ -65,7 +65,7 @@ export function RevealGroup({
       variants={reduce ? undefined : groupVariants}
       initial={reduce ? false : "hidden"}
       whileInView={reduce ? undefined : "show"}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.2 }}
     >
       {children}
     </MotionTag>
@@ -137,7 +137,7 @@ export function RevealHeading({
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.2 }}
     >
       {words.map((word, idx) => (
         <motion.span
@@ -170,7 +170,7 @@ export function RevealEyebrow({
       className={className}
       initial={reduce ? false : { opacity: 0, x: -8 }}
       whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.4, ease: EASE }}
     >
       {children}
@@ -198,7 +198,7 @@ export function RevealSubtext({
       className={className}
       initial={reduce ? false : { opacity: 0, y: 10 }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.5, ease: EASE, delay }}
     >
       {children}

@@ -88,12 +88,38 @@ export default function Hero() {
       {/* Background blobs for parallax */}
       <div 
         ref={layerBg1Ref}
-        className="absolute -left-10 top-10 w-72 h-72 rounded-full bg-[rgba(15,182,126,0.03)] blur-3xl pointer-events-none z-0 will-change-transform" 
-      />
+        className="absolute -left-10 top-10 w-72 h-72 pointer-events-none z-0 will-change-transform" 
+      >
+        <motion.div
+          className="w-full h-full rounded-full bg-[rgba(15,182,126,0.03)] blur-3xl"
+          animate={reduce ? undefined : {
+            y: [0, 6, 0],
+            x: [0, -3, 0],
+          }}
+          transition={reduce ? undefined : {
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
       <div 
         ref={layerBg2Ref}
-        className="absolute right-0 bottom-10 w-96 h-96 rounded-full bg-[rgba(15,182,126,0.045)] blur-3xl pointer-events-none z-0 will-change-transform" 
-      />
+        className="absolute right-0 bottom-10 w-96 h-96 pointer-events-none z-0 will-change-transform" 
+      >
+        <motion.div
+          className="w-full h-full rounded-full bg-[rgba(15,182,126,0.045)] blur-3xl"
+          animate={reduce ? undefined : {
+            y: [0, -6, 0],
+            x: [0, 3, 0],
+          }}
+          transition={reduce ? undefined : {
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
 
       <div className="mx-auto grid max-w-[var(--maxw)] items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:py-36 relative z-10">
         <div className="flex flex-col items-start">
@@ -105,7 +131,7 @@ export default function Hero() {
             variants={reduce ? undefined : containerVariants}
             initial={reduce ? false : "hidden"}
             whileInView={reduce ? undefined : "show"}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.2 }}
             className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[3.8rem]"
           >
             <motion.span variants={reduce ? undefined : lineVariants} className="block">
@@ -174,7 +200,17 @@ export default function Hero() {
             animate={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative w-full aspect-[4/3] sm:aspect-square">
+            <motion.div 
+              className="relative w-full aspect-[4/3] sm:aspect-square"
+              animate={reduce ? undefined : {
+                y: [0, -6, 0],
+              }}
+              transition={reduce ? undefined : {
+                duration: 6.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
               <div className="overflow-hidden rounded-[24px] border border-[var(--color-border)] shadow-[0_10px_30px_-12px_rgba(15,26,23,0.12)] w-full h-full relative">
                 <Image
                   src="/img/hero.jpg"
@@ -188,7 +224,7 @@ export default function Hero() {
               <div className="absolute -bottom-3 -left-3 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-[0_4px_12px_rgba(15,182,126,0.25)] flex items-center gap-1 z-10">
                 <span>★ 4.9 average rating</span>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
